@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Fußpflege Minut – Marketing Reel 9:16</title>
+<link rel="stylesheet" href="assets/fonts/fonts-local.css">
+<style>
+:root {
+  --bg:#FAF7F4; --accent:#C9A98A; --accent-dark:#A0745A; --accent-deep:#7A5540;
+  --dark:#1E1510; --wa:#25D366;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html,body { background:#000; }
+#stage { position:relative; width:1080px; height:1920px; overflow:hidden;
+         background:var(--dark); font-family:'Lato',sans-serif; }
+.scene { position:absolute; inset:0; opacity:0; will-change:opacity,transform; }
+.serif { font-family:'Cormorant Garamond',serif; }
+
+/* footage layer: frame sequence (video) or still (Ken Burns), else painted fallback */
+.footage-wrap { position:absolute; inset:0; overflow:hidden; }
+.footage { position:absolute; left:50%; top:50%; width:1080px; height:1920px;
+           object-fit:cover; transform:translate(-50%,-50%); will-change:transform; }
+.fallback { position:absolute; inset:0; display:none; }
+.no-footage .footage { display:none; }
+.no-footage .fallback { display:block; }
+
+/* cohesive warm grade over any footage */
+.grade   { position:absolute; inset:0; background:rgba(96,60,36,.16); mix-blend-mode:multiply; }
+.glow    { position:absolute; inset:0;
+           background:radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,214,170,.14) 0%, transparent 60%);
+           mix-blend-mode:screen; }
+.scrim   { position:absolute; inset:0;
+           background:linear-gradient(180deg, rgba(20,11,6,.30) 0%, rgba(20,11,6,0) 26%,
+                      rgba(20,11,6,0) 46%, rgba(20,11,6,.62) 74%, rgba(20,11,6,.86) 100%); }
+.scrim.center { background:radial-gradient(ellipse 95% 70% at 50% 50%, rgba(20,11,6,.22) 0%, rgba(20,11,6,.7) 100%); }
+.vig { position:absolute; inset:0;
+       background:radial-gradient(ellipse 92% 76% at 50% 45%, transparent 55%, rgba(15,8,4,.42) 100%); }
+
+/* text system */
+.content { position:absolute; left:70px; right:70px; text-align:center; z-index:5; }
+.st { opacity:0; will-change:opacity,transform; }
+.kicker { font-size:27px; letter-spacing:.32em; text-transform:uppercase;
+          color:var(--accent); font-weight:400; }
+.h-xl { font-family:'Cormorant Garamond',serif; font-weight:600; color:#FFF6EE;
+        font-size:104px; line-height:1.14; }
+.h-l  { font-family:'Cormorant Garamond',serif; font-weight:600; color:#FFF6EE;
+        font-size:116px; line-height:1.1; }
+.sub  { font-size:38px; font-weight:300; color:rgba(255,246,238,.88); letter-spacing:.03em; line-height:1.55; }
+.rule { width:76px; height:2px; background:var(--accent); margin:0 auto; border-radius:2px; }
+.pillbox { display:inline-block; padding:14px 40px; border:1.5px solid rgba(201,169,138,.8);
+           border-radius:60px; background:rgba(30,18,10,.35); }
+
+/* painted fallbacks (used only when a scene has no footage) */
+.fb-dark  { background:radial-gradient(ellipse 120% 60% at 50% 106%, rgba(160,116,90,.5) 0%, transparent 60%),
+            linear-gradient(170deg,#2A1C13 0%,#1E1510 60%,#170F0B 100%); }
+.fb-cream { background:radial-gradient(ellipse 100% 55% at 50% 0%, #E8D9C8 0%, transparent 70%),
+            linear-gradient(180deg,#D9C6B2 0%,#CDB59E 60%,#C3A98F 100%); }
+
+/* s6 trust */
+#s6 .stars { font-size:64px; color:#E9C55E; letter-spacing:.18em; text-shadow:0 4px 30px rgba(0,0,0,.5); }
+#s6 .score { font-size:40px; color:rgba(255,246,238,.92); font-weight:300; }
+#s6 .quote { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:56px;
+             color:#FFF6EE; line-height:1.35; }
+#s6 .src   { font-size:26px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,246,238,.6); }
+
+/* s7 cta */
+#s7 .wa-btn { display:inline-flex; align-items:center; gap:20px; background:var(--wa); color:#fff;
+              font-weight:700; font-size:41px; padding:34px 66px; border-radius:70px; }
+#s7 .wa-btn svg { width:52px; height:52px; }
+#s7 .addr { font-size:33px; font-weight:300; color:rgba(255,246,238,.82); letter-spacing:.05em; line-height:1.7; }
+#s7 .brand { font-family:'Cormorant Garamond',serif; font-size:52px; color:var(--accent); font-weight:600; }
+
+#grain { position:absolute; inset:0; z-index:50; pointer-events:none; opacity:.055; }
+.wordmark { position:absolute; top:92px; left:0; right:0; text-align:center; z-index:6;
+  font-size:24px; letter-spacing:.34em; text-transform:uppercase; color:rgba(255,246,238,.75); opacity:0; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- S1 · HOOK -->
+  <section class="scene" id="s1">
+    <div class="footage-wrap"><img class="footage" alt="">
+      <div class="fallback fb-dark"><div class="bokeh-layer" data-seed="11"></div></div></div>
+    <div class="grade"></div><div class="glow"></div><div class="scrim center"></div>
+    <div class="content" style="top:760px">
+      <div class="st h-xl serif" style="font-size:96px">Wann hatten Sie<br>zuletzt Zeit<br><em>für sich?</em></div>
+    </div>
+    <div class="vig"></div>
+  </section>
+
+  <!-- S2 · WELCOME -->
+  <section class="scene" id="s2">
+    <div class="footage-wrap"><img class="footage" alt="">
+      <div class="fallback fb-dark"><div class="bokeh-layer" data-seed="22"></div></div></div>
+    <div class="grade"></div><div class="glow"></div><div class="scrim"></div>
+    <div class="content" style="top:1180px">
+      <div class="st"><span class="pillbox kicker">Rottenburg am Neckar</span></div>
+      <div style="height:48px"></div>
+      <div class="st h-l serif">Fußpflege Minut</div>
+      <div style="height:34px"></div>
+      <div class="st sub">Ein Ort, an dem der Alltag Pause macht.</div>
+    </div>
+    <div class="vig"></div>
+  </section>
+
+  <!-- S3 · FUSSPFLEGE -->
+  <section class="scene" id="s3">
+    <div class="footage-wrap"><img class="footage" alt="">
+      <div class="fallback fb-cream"></div></div>
+    <div class="grade"></div><div class="glow"></div><div class="scrim"></div>
+    <div class="content" style="top:1240px">
+      <div class="st kicker">Wohltat für müde Füße</div>
+      <div style="height:38px"></div>
+      <div class="st h-l serif">Fußpflege</div>
+      <div style="height:36px"></div>
+      <div class="st"><div class="rule"></div></div>
+    </div>
+    <div class="vig"></div>
+  </section>
+
+  <!-- S4 · HEAD SPA -->
+  <section class="scene" id="s4">
+    <div class="footage-wrap"><img class="footage" alt="">
+      <div class="fallback fb-dark"><div class="bokeh-layer" data-seed="44"></div></div></div>
+    <div class="grade"></div><div class="glow"></div><div class="scrim"></div>
+    <div class="content" style="top:1240px">
+      <div class="st kicker">Tiefenentspannung für Kopf &amp; Sinne</div>
+      <div style="height:38px"></div>
+      <div class="st h-l serif">Head Spa</div>
+      <div style="height:36px"></div>
+      <div class="st"><div class="rule"></div></div>
+    </div>
+    <div class="vig"></div>
+  </section>
+
+  <!-- S5 · MASSAGEN & REFLEX -->
+  <section class="scene" id="s5">
+    <div class="footage-wrap"><img class="footage" alt="">
+      <div class="fallback fb-cream"></div></div>
+    <div class="grade"></div><div class="glow"></div><div class="scrim"></div>
+    <div class="content" style="top:1190px">
+      <div class="st kicker">Wärme, die den Alltag löst</div>
+      <div style="height:38px"></div>
+      <div class="st h-l serif" style="font-size:100px">Massagen</div>
+      <div style="height:20px"></div>
+      <div class="st sub" style="font-size:42px">&amp; Fußreflexzonenmassage</div>
+      <div style="height:36px"></div>
+      <div class="st"><div class="rule"></div></div>
+    </div>
+    <div class="vig"></div>
+  </section>
+
+  <!-- S6 · TRUST -->
+  <section class="scene" id="s6">
+    <div class="footage-wrap"><img class="footage" alt="">
+      <div class="fallback fb-dark"><div class="bokeh-layer" data-seed="66"></div></div></div>
+    <div class="grade"></div><div class="glow"></div><div class="scrim center"></div>
+    <div class="content" style="top:730px">
+      <div class="st stars">★★★★★</div>
+      <div style="height:26px"></div>
+      <div class="st score">5,0 auf Google</div>
+      <div style="height:70px"></div>
+      <div class="st quote">„Man fühlt sich<br>einfach wohl.“</div>
+      <div style="height:34px"></div>
+      <div class="st src">aus einer Google-Bewertung</div>
+    </div>
+    <div class="vig"></div>
+  </section>
+
+  <!-- S7 · CTA -->
+  <section class="scene" id="s7">
+    <div class="footage-wrap"><img class="footage" alt="">
+      <div class="fallback fb-dark"><div class="bokeh-layer" data-seed="77"></div></div></div>
+    <div class="grade"></div><div class="glow"></div><div class="scrim center"></div>
+    <div class="content" style="top:620px">
+      <div class="st h-xl serif" style="font-size:98px">Gönnen Sie sich<br>eine Auszeit</div>
+      <div style="height:74px"></div>
+      <div class="st"><span class="wa-btn" id="waBtn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Termin per WhatsApp</span></div>
+      <div style="height:40px"></div>
+      <div class="st sub" style="font-size:42px">+49 151 43525788</div>
+      <div style="height:96px"></div>
+      <div class="st brand">Fußpflege Minut</div>
+      <div style="height:14px"></div>
+      <div class="st addr">Gartenstraße 88 · 72108 Rottenburg am Neckar</div>
+    </div>
+    <div class="vig"></div>
+  </section>
+
+  <div class="wordmark" id="wordmark">Fusspflege Minut</div>
+
+  <svg id="grain" width="1080" height="1920">
+    <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/></filter>
+    <rect width="1080" height="1920" filter="url(#n)"/>
+  </svg>
+</div>
+
+<script src="assets/manifest.js"></script>
+<script>
+/* Deterministic timeline. window.seek(t) renders state for time t.
+   Footage per scene comes from assets/manifest.js:
+     window.REEL_ASSETS = { s1:{type:'seq',dir:'assets/seq/s1',frames:168},
+                            s3:{type:'img',src:'assets/img2/foo.jpg'}, ... }
+   Scenes missing from the manifest use painted fallbacks. */
+const DUR=30, FADE=0.85;
+const BOUNDS=[0, 3.8, 7.8, 12.6, 17.4, 22.2, 25.8, 30];
+const ASSETS = window.REEL_ASSETS || {};
+const scenes=['s1','s2','s3','s4','s5','s6','s7'].map((id,i)=>({
+  id, el:document.getElementById(id),
+  start:i===0?0:BOUNDS[i]-FADE, end:BOUNDS[i+1], last:i===6
+}));
+
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
+const easeOut=x=>1-Math.pow(1-clamp(x,0,1),3);
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+
+// bokeh fallback layers
+document.querySelectorAll('.bokeh-layer').forEach(layer=>{
+  const rnd=mulberry32(+layer.dataset.seed);
+  layer.style.cssText+='position:absolute;inset:0;';
+  layer._dots=[];
+  for(let i=0;i<16;i++){
+    const d=document.createElement('div');
+    const size=30+rnd()*150,x=rnd()*1080,y=rnd()*1920;
+    d.style.cssText=`position:absolute;width:${size}px;height:${size}px;border-radius:50%;
+      background:radial-gradient(circle,rgba(224,190,155,${.2+rnd()*.25}) 0%,transparent 70%);
+      filter:blur(${6+rnd()*14}px);left:${x}px;top:${y}px;will-change:transform,opacity`;
+    d._p={y,spd:.15+rnd()*.4,ph:rnd()*6.28,amp:16+rnd()*30};
+    layer.appendChild(d);layer._dots.push(d);
+  }
+});
+
+// wire footage
+const pad4=n=>String(n).padStart(4,'0');
+scenes.forEach(s=>{
+  const a=ASSETS[s.id];
+  const img=s.el.querySelector('.footage');
+  s.asset=a||null; s.img=img; s.curFrame=-1;
+  if(!a){ s.el.querySelector('.footage-wrap').classList.add('no-footage'); return; }
+  if(a.type==='img'){ img.src=a.src; }
+});
+
+const staggerItems={}; scenes.forEach(s=>{ staggerItems[s.id]=[...s.el.querySelectorAll('.st')]; });
+const wordmark=document.getElementById('wordmark');
+let changed=[];
+
+window.seek=function(t){
+  t=clamp(t,0,DUR); changed=[];
+  let wmOn=0;
+  scenes.forEach((s,i)=>{
+    const {el}=s;
+    let op;
+    if(i===0)      op=Math.min(smooth(t/0.7), smooth((s.end-t)/FADE));
+    else if(s.last)op=smooth((t-s.start)/FADE)*smooth((DUR-t)/0.6);
+    else           op=Math.min(smooth((t-s.start)/FADE), smooth((s.end-t)/FADE));
+    op=clamp(op,0,1);
+    if(op<=0.001){ el.style.opacity=0; el.style.display='none'; return; }
+    el.style.display='block'; el.style.opacity=op;
+    const tl=t-s.start, span=s.end-s.start;
+    // scene settle + slow drift
+    const settle=1.03-.03*easeOut(clamp(tl/1.6,0,1));
+    el.style.transform=`scale(${settle})`;
+    // footage: sequence frame or Ken Burns still; always a slow push-in
+    const push=1.04+0.07*(tl/span);
+    if(s.asset){
+      if(s.asset.type==='seq'){
+        const f=clamp(Math.round(tl*30),0,s.asset.frames-1);
+        if(f!==s.curFrame){ s.curFrame=f; s.img.src=`${s.asset.dir}/f${pad4(f)}.jpg`; changed.push(s.img); }
+        s.img.style.transform=`translate(-50%,-50%) scale(${1.02+0.04*(tl/span)})`;
+      } else {
+        s.img.style.transform=`translate(-50%,-50%) scale(${push}) translateY(${-14*(tl/span)}px)`;
+      }
+    } else {
+      const layer=s.el.querySelector('.bokeh-layer');
+      if(layer) layer._dots.forEach(d=>{
+        const p=d._p, dy=-t*30*p.spd, dx=Math.sin(t*p.spd+p.ph)*p.amp;
+        d.style.transform=`translate(${dx}px,${((p.y+dy)%2100+2100)%2100-p.y-90}px)`;
+        d.style.opacity=.55+.45*Math.sin(t*.8+p.ph);
+      });
+    }
+    // staggered text with gentle letter-space ease on serif headlines
+    staggerItems[s.id].forEach((item,k)=>{
+      const p=easeOut((tl-(0.3+k*0.22))/0.8);
+      item.style.opacity=p;
+      item.style.transform=`translateY(${46*(1-p)}px)`;
+      if(item.classList.contains('h-l')||item.classList.contains('h-xl'))
+        item.style.letterSpacing=(0.05*(1-p)).toFixed(3)+'em';
+    });
+    if(s.id==='s7'){
+      const btn=document.getElementById('waBtn');
+      const pulse=.5+.5*Math.sin(t*2.4);
+      btn.style.boxShadow=`0 10px ${40+pulse*36}px rgba(37,211,102,${.35+pulse*.3})`;
+      btn.style.transform=`scale(${1+pulse*.012})`;
+    }
+    if(s.id!=='s1'&&s.id!=='s7') wmOn=Math.max(wmOn,op);
+  });
+  wordmark.style.opacity=wmOn*.7;
+};
+
+// async variant for the renderer: resolves when swapped frames are decoded
+window.seekAsync=async function(t){
+  window.seek(t);
+  await Promise.all(changed.map(img=>img.decode().catch(()=>{})));
+};
+
+if(location.hash!=='#render'){
+  const t0=performance.now();
+  (function loop(){ seek(((performance.now()-t0)/1000)%DUR); requestAnimationFrame(loop); })();
+} else { seek(0); }
+</script>
+</body>
+</html>
