@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Fußpflege Minut – Reel 9:16</title>
+<style>
+/* ── Fonts (local, downloaded from Google Fonts) ─────────── */
+</style>
+<link rel="stylesheet" href="assets/fonts/fonts-local.css">
+<style>
+:root {
+  --bg:          #FAF7F4;
+  --bg-alt:      #F0EAE3;
+  --accent:      #C9A98A;
+  --accent-dark: #A0745A;
+  --accent-deep: #7A5540;
+  --text:        #2C2C2C;
+  --muted:       #6B6B6B;
+  --dark:        #1E1510;
+  --wa:          #25D366;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html,body { background:#000; }
+#stage {
+  position:relative; width:1080px; height:1920px; overflow:hidden;
+  background:var(--dark);
+  font-family:'Lato',sans-serif;
+}
+.scene { position:absolute; inset:0; opacity:0; will-change:opacity,transform; }
+.bg  { position:absolute; inset:0; }
+.art { position:absolute; inset:0; overflow:hidden; }
+.vig { position:absolute; inset:0; pointer-events:none;
+       background:radial-gradient(ellipse 90% 75% at 50% 46%, transparent 55%, rgba(30,21,16,.28) 100%); }
+.serif { font-family:'Cormorant Garamond',serif; }
+
+/* ── shared text pieces ──────────────────────────────────── */
+.content { position:absolute; left:0; right:0; text-align:center; z-index:5; }
+.st { opacity:0; will-change:opacity,transform; }
+.label {
+  font-size:27px; letter-spacing:.30em; text-transform:uppercase;
+  color:var(--accent-dark); font-weight:400;
+}
+.label.on-dark { color:var(--accent); }
+.pillbox {
+  display:inline-block; padding:14px 38px; border:1.5px solid rgba(201,169,138,.75);
+  border-radius:60px; background:rgba(201,169,138,.14);
+}
+.headline { font-family:'Cormorant Garamond',serif; font-weight:600; color:var(--text); }
+.price-row { display:flex; align-items:baseline; justify-content:center; gap:22px; }
+.price { font-family:'Cormorant Garamond',serif; font-weight:600; font-size:92px; color:var(--accent-dark); }
+.dur {
+  font-size:26px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+  background:var(--bg-alt); border-radius:50px; padding:10px 26px; font-weight:700;
+}
+.keywords { font-size:35px; font-weight:300; color:var(--muted); letter-spacing:.02em; line-height:1.6; }
+.keywords .dot { color:var(--accent); padding:0 10px; }
+.wordmark {
+  position:absolute; top:96px; left:0; right:0; text-align:center; z-index:6;
+  font-size:24px; letter-spacing:.34em; text-transform:uppercase;
+  color:var(--accent-deep); opacity:0; font-weight:400;
+}
+.rule { width:76px; height:2px; background:var(--accent); margin:0 auto; border-radius:2px; }
+
+/* ── photo slot: shows assets/img/*.jpg when present, else the painted art ── */
+.photo-slot { position:absolute; inset:0; overflow:hidden; }
+.photo-slot img { position:absolute; left:-6%; top:-6%; width:112%; height:112%; object-fit:cover;
+                  will-change:transform; }
+.photo-slot .shade { position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(250,247,244,0) 42%, rgba(250,247,244,.94) 66%, #FAF7F4 78%); }
+.photo-slot.nophoto { display:none; }
+
+/* ═══ S1 · INTRO ═════════════════════════════════════════── */
+#s1 .bg { background:
+  radial-gradient(ellipse 120% 60% at 50% 108%, rgba(160,116,90,.55) 0%, transparent 60%),
+  radial-gradient(ellipse 90% 55% at 50% -5%, rgba(122,85,64,.35) 0%, transparent 65%),
+  linear-gradient(170deg, #2A1C13 0%, #1E1510 55%, #170F0B 100%); }
+#s1 .content { top:690px; }
+#s1 .logo { font-size:126px; color:#FFF6EE; line-height:1.08; font-weight:600; }
+#s1 .tagline { font-size:39px; font-weight:300; color:rgba(255,246,238,.82); letter-spacing:.04em; }
+
+/* ═══ S2 · FUSSPFLEGE ════════════════════════════════════── */
+#s2 .bg { background:
+  radial-gradient(ellipse 100% 55% at 50% 0%, #F3E9DE 0%, transparent 70%),
+  linear-gradient(180deg, #F6EFE7 0%, #FAF7F4 60%, #F4ECE3 100%); }
+#s2 .content { top:1120px; }
+
+/* ═══ S3 · REFLEXZONEN ═══════════════════════════════════── */
+#s3 .bg { background:
+  radial-gradient(ellipse 95% 50% at 50% 4%, #EFE3D5 0%, transparent 72%),
+  linear-gradient(180deg, #F2EAE0 0%, #FAF7F4 62%, #F1E8DD 100%); }
+#s3 .content { top:1120px; }
+
+/* ═══ S4 · HEAD SPA ══════════════════════════════════════── */
+#s4 .bg { background:
+  radial-gradient(ellipse 110% 60% at 50% 105%, rgba(160,116,90,.42) 0%, transparent 62%),
+  radial-gradient(ellipse 85% 45% at 50% -4%, rgba(201,169,138,.30) 0%, transparent 70%),
+  linear-gradient(175deg, #33231A 0%, #241812 55%, #1D130E 100%); }
+#s4 .content { top:1100px; }
+#s4 .headline { color:#FFF6EE; }
+#s4 .price { color:var(--accent); }
+#s4 .dur { background:rgba(201,169,138,.16); color:#D9BFa6; }
+#s4 .keywords { color:rgba(255,246,238,.75); }
+
+/* ═══ S5 · MASSAGEN ══════════════════════════════════════── */
+#s5 .bg { background:
+  radial-gradient(ellipse 100% 55% at 50% 2%, #F0E5D8 0%, transparent 70%),
+  linear-gradient(180deg, #F4ECE2 0%, #FAF7F4 58%, #EFE6DA 100%); }
+#s5 .content { top:1120px; }
+
+/* ═══ S6 · LOCATION ══════════════════════════════════════── */
+#s6 .bg { background:
+  radial-gradient(ellipse 90% 50% at 50% 8%, #F5EDE4 0%, transparent 75%),
+  linear-gradient(180deg, #F6F0E9 0%, #FAF7F4 55%, #F2EAE0 100%); }
+#s6 .content { top:1030px; }
+#s6 .addr1 { font-family:'Cormorant Garamond',serif; font-size:96px; font-weight:600; color:var(--text); }
+#s6 .addr2 { font-size:42px; font-weight:300; color:var(--muted); letter-spacing:.03em; }
+#s6 .stars { font-size:40px; color:#D4AF37; letter-spacing:.16em; }
+#s6 .score { font-size:31px; color:var(--muted); font-weight:400; }
+
+/* ═══ S7 · CTA ═══════════════════════════════════════════── */
+#s7 .bg { background:
+  radial-gradient(ellipse 120% 65% at 50% 110%, rgba(122,85,64,.6) 0%, transparent 60%),
+  radial-gradient(ellipse 90% 50% at 50% -6%, rgba(160,116,90,.30) 0%, transparent 65%),
+  linear-gradient(170deg, #2A1C13 0%, #1E1510 58%, #150D09 100%); }
+#s7 .content { top:640px; }
+#s7 .cta-head { font-size:104px; color:#FFF6EE; font-weight:600; line-height:1.12; }
+#s7 .wa-btn {
+  display:inline-flex; align-items:center; gap:20px;
+  background:var(--wa); color:#fff; font-weight:700; font-size:41px;
+  padding:34px 66px; border-radius:70px; letter-spacing:.02em;
+}
+#s7 .wa-btn svg { width:52px; height:52px; }
+#s7 .phone { font-size:44px; color:rgba(255,246,238,.9); font-weight:300; letter-spacing:.06em; }
+#s7 .brand { font-family:'Cormorant Garamond',serif; font-size:44px; color:var(--accent); font-weight:600; }
+#s7 .brand-sub { font-size:24px; letter-spacing:.3em; text-transform:uppercase; color:rgba(201,169,138,.75); }
+
+/* ── grain ───────────────────────────────────────────────── */
+#grain { position:absolute; inset:0; z-index:50; pointer-events:none; opacity:.05; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ═══ S1 INTRO ═══ -->
+  <section class="scene" id="s1">
+    <div class="bg"></div>
+    <div class="art"><div class="bokeh-layer" data-seed="11" data-warm="1"></div>
+      <svg class="branch" data-side="l" width="620" height="900" viewBox="0 0 620 900" style="position:absolute;left:-190px;top:-140px;opacity:.16"></svg>
+      <svg class="branch" data-side="r" width="620" height="900" viewBox="0 0 620 900" style="position:absolute;right:-190px;bottom:-120px;opacity:.16;transform:rotate(180deg)"></svg>
+    </div>
+    <div class="content">
+      <div class="st"><span class="pillbox label on-dark">Rottenburg am Neckar</span></div>
+      <div style="height:56px"></div>
+      <div class="st logo serif">Fußpflege<br>Minut</div>
+      <div style="height:44px"></div>
+      <div class="st"><div class="rule"></div></div>
+      <div style="height:40px"></div>
+      <div class="st tagline">Ihr Wohlfühlort für Körper &amp; Seele</div>
+    </div>
+    <div class="vig"></div>
+  </section>
+
+  <!-- ═══ S2 FUSSPFLEGE ═══ -->
+  <section class="scene" id="s2">
+    <div class="bg"></div>
+    <div class="art">
+      <div class="ripples" data-cx="540" data-cy="600"></div>
+      <div class="petal-layer" data-seed="21"></div>
+      <svg class="branch" data-side="l" width="560" height="820" viewBox="0 0 620 900" style="position:absolute;left:-170px;top:-110px;opacity:.13"></svg>
+      <div class="photo-slot"><img src="assets/img/fusspflege.jpg" alt=""
+        onerror="this.parentElement.classList.add('nophoto')"><div class="shade"></div></div>
+    </div>
+    <div class="content">
+      <div class="st label">Unsere Leistungen</div>
+      <div style="height:34px"></div>
+      <div class="st headline" style="font-size:110px">Fußpflege</div>
+      <div style="height:26px"></div>
+      <div class="st price-row"><span class="price">€ 42</span></div>
+      <div style="height:34px"></div>
+      <div class="st keywords">Wohltuendes Fußbad <span class="dot">·</span> Nagelpflege<br>
+        sanfte Hornhautentfernung <span class="dot">·</span> Massage</div>
+    </div>
+    <div class="vig"></div>
+  </section>
+
+  <!-- ═══ S3 REFLEX ═══ -->
+  <section class="scene" id="s3">
+    <div class="bg"></div>
+    <div class="art">
+      <div class="pulse-points"></div>
+      <svg class="stones-svg" width="720" height="420" viewBox="0 0 720 420"
+           style="position:absolute;left:180px;top:530px;opacity:.9"></svg>
+      <svg class="branch" data-side="r" width="560" height="820" viewBox="0 0 620 900" style="position:absolute;right:-170px;top:-120px;opacity:.13;transform:scaleX(-1)"></svg>
+      <div class="photo-slot"><img src="assets/img/reflex.jpg" alt=""
+        onerror="this.parentElement.classList.add('nophoto')"><div class="shade"></div></div>
+    </div>
+    <div class="content">
+      <div class="st label">Wohltuend &amp; heilsam</div>
+      <div style="height:34px"></div>
+      <div class="st headline" style="font-size:86px">Fußreflexzonen&shy;massage</div>
+      <div style="height:26px"></div>
+      <div class="st price-row"><span class="price">€ 33</span><span class="dur">30 Min.</span></div>
+      <div style="height:34px"></div>
+      <div class="st keywords">Tiefe Entspannung <span class="dot">·</span> besserer Schlaf<br>
+        starkes Immunsystem <span class="dot">·</span> neue Energie</div>
+    </div>
+    <div class="vig"></div>
+  </section>
+
+  <!-- ═══ S4 HEAD SPA ═══ -->
+  <section class="scene" id="s4">
+    <div class="bg"></div>
+    <div class="art">
+      <div class="steam-layer"></div>
+      <div class="bokeh-layer" data-seed="41" data-warm="1"></div>
+      <div class="photo-slot"><img src="assets/img/headspa.jpg" alt=""
+        onerror="this.parentElement.classList.add('nophoto')">
+        <div class="shade" style="background:linear-gradient(180deg,rgba(30,21,16,0) 40%,rgba(30,21,16,.92) 66%,#1E1510 78%)"></div></div>
+    </div>
+    <div class="content">
+      <div class="st label on-dark">Luxuriöse Kopfhaut-Rituale</div>
+      <div style="height:34px"></div>
+      <div class="st headline" style="font-size:120px">Head Spa</div>
+      <div style="height:26px"></div>
+      <div class="st price-row"><span class="price">ab € 49</span><span class="dur">40–90 Min.</span></div>
+      <div style="height:34px"></div>
+      <div class="st keywords">Classic <span class="dot">·</span> Premium <span class="dot">·</span> Luxus <span class="dot">·</span> Kids</div>
+    </div>
+    <div class="vig"></div>
+  </section>
+
+  <!-- ═══ S5 MASSAGEN ═══ -->
+  <section class="scene" id="s5">
+    <div class="bg"></div>
+    <div class="art">
+      <div class="glow-spot" style="position:absolute;left:190px;top:330px;width:700px;height:560px;
+        background:radial-gradient(ellipse at center, rgba(201,169,138,.5) 0%, transparent 65%)"></div>
+      <svg class="stones-svg big" width="820" height="560" viewBox="0 0 720 420"
+           style="position:absolute;left:130px;top:330px"></svg>
+      <div class="petal-layer" data-seed="51"></div>
+      <svg class="branch" data-side="l" width="560" height="820" viewBox="0 0 620 900" style="position:absolute;left:-180px;bottom:-140px;opacity:.12;transform:rotate(160deg)"></svg>
+      <div class="photo-slot"><img src="assets/img/massage.jpg" alt=""
+        onerror="this.parentElement.classList.add('nophoto')"><div class="shade"></div></div>
+    </div>
+    <div class="content">
+      <div class="st label">Für Körper, Geist &amp; Seele</div>
+      <div style="height:34px"></div>
+      <div class="st headline" style="font-size:110px">Massagen</div>
+      <div style="height:26px"></div>
+      <div class="st price-row"><span class="price">ab € 39</span><span class="dur">30–60 Min.</span></div>
+      <div style="height:34px"></div>
+      <div class="st keywords">Wellness <span class="dot">·</span> Hot Stone<br>
+        Ayurveda <span class="dot">·</span> Gesicht <span class="dot">·</span> Schröpfen</div>
+    </div>
+    <div class="vig"></div>
+  </section>
+
+  <!-- ═══ S6 LOCATION ═══ -->
+  <section class="scene" id="s6">
+    <div class="bg"></div>
+    <div class="art">
+      <svg class="streets" width="1080" height="1920" viewBox="0 0 1080 1920"
+           style="position:absolute;inset:0;opacity:.30"></svg>
+      <div class="pin-wrap" style="position:absolute;left:0;right:0;top:0;text-align:center">
+        <div class="pin-halo" style="position:absolute;left:490px;top:668px;width:100px;height:100px;
+          border-radius:50%;border:3px solid rgba(160,116,90,.55)"></div>
+        <svg class="pin" width="128" height="164" viewBox="0 0 64 82"
+             style="position:absolute;left:476px;top:540px">
+          <path d="M32 2 C15 2 2 15 2 32 C2 54 32 80 32 80 C32 80 62 54 62 32 C62 15 49 2 32 2 Z"
+                fill="#A0745A"/>
+          <circle cx="32" cy="31" r="13" fill="#FAF7F4"/>
+        </svg>
+      </div>
+    </div>
+    <div class="content">
+      <div class="st label">So finden Sie uns</div>
+      <div style="height:40px"></div>
+      <div class="st addr1">Gartenstraße 88</div>
+      <div style="height:16px"></div>
+      <div class="st addr2">72108 Rottenburg am Neckar</div>
+      <div style="height:52px"></div>
+      <div class="st"><div class="rule"></div></div>
+      <div style="height:44px"></div>
+      <div class="st stars">★★★★★</div>
+      <div style="height:14px"></div>
+      <div class="st score">5,0 · 23 Bewertungen auf Google</div>
+    </div>
+    <div class="vig"></div>
+  </section>
+
+  <!-- ═══ S7 CTA ═══ -->
+  <section class="scene" id="s7">
+    <div class="bg"></div>
+    <div class="art"><div class="bokeh-layer" data-seed="71" data-warm="1"></div>
+      <svg class="branch" data-side="l" width="620" height="900" viewBox="0 0 620 900" style="position:absolute;left:-190px;bottom:-160px;opacity:.15;transform:rotate(170deg)"></svg>
+      <svg class="branch" data-side="r" width="620" height="900" viewBox="0 0 620 900" style="position:absolute;right:-190px;top:-140px;opacity:.15;transform:scaleX(-1)"></svg>
+    </div>
+    <div class="content">
+      <div class="st cta-head serif">Gönnen Sie sich<br>eine Auszeit</div>
+      <div style="height:78px"></div>
+      <div class="st"><span class="wa-btn" id="waBtn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Termin per WhatsApp</span></div>
+      <div style="height:44px"></div>
+      <div class="st phone">+49 151 43525788</div>
+      <div style="height:120px"></div>
+      <div class="st brand">Fußpflege Minut</div>
+      <div style="height:12px"></div>
+      <div class="st brand-sub">Rottenburg am Neckar</div>
+    </div>
+    <div class="vig"></div>
+  </section>
+
+  <div class="wordmark" id="wordmark">Fusspflege Minut</div>
+
+  <svg id="grain" width="1080" height="1920">
+    <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/></filter>
+    <rect width="1080" height="1920" filter="url(#n)"/>
+  </svg>
+</div>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   Deterministic timeline — every frame is a pure function of t.
+   window.seek(t) renders the exact state for time t (seconds).
+   Opening this file in a browser plays a live looping preview.
+   ════════════════════════════════════════════════════════════ */
+const DUR = 30;
+const FADE = 0.9;
+const BOUNDS = [0, 4.3, 8.7, 13.1, 17.5, 21.9, 25.9, 30];
+const scenes = ['s1','s2','s3','s4','s5','s6','s7'].map((id,i)=>({
+  el: document.getElementById(id),
+  start: i===0 ? 0 : BOUNDS[i]-FADE,
+  end: BOUNDS[i+1],
+  last: i===6
+}));
+
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
+const easeOut=x=>1-Math.pow(1-clamp(x,0,1),3);
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+
+/* ── build decorative layers ─────────────────────────────── */
+
+// bokeh (warm candle-light dots, dark scenes)
+document.querySelectorAll('.bokeh-layer').forEach(layer=>{
+  const rnd = mulberry32(+layer.dataset.seed);
+  layer.style.cssText+='position:absolute;inset:0;';
+  layer._dots=[];
+  for(let i=0;i<16;i++){
+    const d=document.createElement('div');
+    const size=30+rnd()*150, x=rnd()*1080, y=rnd()*1920;
+    const hue=rnd()<.5?'201,169,138':'224,190,155';
+    d.style.cssText=`position:absolute;width:${size}px;height:${size}px;border-radius:50%;
+      background:radial-gradient(circle,rgba(${hue},${.24+rnd()*.22}) 0%,transparent 70%);
+      filter:blur(${6+rnd()*14}px);left:${x}px;top:${y}px;will-change:transform,opacity`;
+    d._p={x,y,size,spd:.15+rnd()*.4,ph:rnd()*6.28,amp:16+rnd()*30};
+    layer.appendChild(d); layer._dots.push(d);
+  }
+});
+
+// falling petals (light scenes)
+document.querySelectorAll('.petal-layer').forEach(layer=>{
+  const rnd=mulberry32(+layer.dataset.seed);
+  layer.style.cssText+='position:absolute;inset:0;';
+  layer._petals=[];
+  for(let i=0;i<10;i++){
+    const d=document.createElement('div');
+    const w=16+rnd()*18;
+    d.style.cssText=`position:absolute;width:${w}px;height:${w*1.5}px;
+      border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+      background:linear-gradient(160deg, rgba(201,169,138,.5), rgba(160,116,90,.35));
+      will-change:transform,opacity`;
+    d._p={x:rnd()*1080,y0:rnd()*1200,spd:26+rnd()*22,ph:rnd()*6.28,rspd:(rnd()-.5)*60,amp:30+rnd()*40};
+    layer.appendChild(d); layer._petals.push(d);
+  }
+});
+
+// eucalyptus-style branch
+document.querySelectorAll('svg.branch').forEach(svg=>{
+  let g='<g fill="#7A5540">';
+  g+='<path d="M310 40 C 300 300 310 620 330 860" stroke="#7A5540" stroke-width="7" fill="none" stroke-linecap="round"/>';
+  for(let i=0;i<11;i++){
+    const t=i/10, y=80+t*720, side=i%2?1:-1;
+    const x=308+ (t*t*18), len=95-52*t, w=44-20*t;
+    const tipX=x+side*len, tipY=y+18;
+    g+=`<path d="M${x} ${y} Q ${x+side*len*.5} ${y-w}, ${tipX} ${tipY} Q ${x+side*len*.5} ${y+w*.7}, ${x} ${y}" opacity="${0.85-t*0.25}"/>`;
+  }
+  g+='</g>';
+  svg.innerHTML=g;
+});
+
+// ripples (S2)
+const rippleLayer=document.querySelector('#s2 .ripples');
+rippleLayer.style.cssText+='position:absolute;inset:0;';
+rippleLayer._rings=[];
+for(let k=0;k<7;k++){
+  const r=document.createElement('div');
+  r.style.cssText=`position:absolute;border-radius:50%;border:2.5px solid rgba(160,116,90,.5);
+    will-change:transform,opacity;left:0;top:0`;
+  rippleLayer.appendChild(r); rippleLayer._rings.push(r);
+}
+
+// pulse points (S3) — reflex zone motif
+const ppLayer=document.querySelector('#s3 .pulse-points');
+ppLayer.style.cssText+='position:absolute;inset:0;';
+ppLayer._pts=[];
+[[340,430],[540,330],[740,430]].forEach(([x,y],i)=>{
+  const dot=document.createElement('div');
+  dot.style.cssText=`position:absolute;left:${x-9}px;top:${y-9}px;width:18px;height:18px;border-radius:50%;
+    background:#A0745A;box-shadow:0 0 24px rgba(160,116,90,.8)`;
+  ppLayer.appendChild(dot);
+  const rings=[];
+  for(let k=0;k<3;k++){
+    const r=document.createElement('div');
+    r.style.cssText='position:absolute;border-radius:50%;border:2px solid rgba(160,116,90,.55);will-change:transform,opacity;left:0;top:0';
+    ppLayer.appendChild(r); rings.push(r);
+  }
+  ppLayer._pts.push({x,y,rings,ph:i*0.55});
+});
+
+// zen stones (S3 small, S5 big)
+document.querySelectorAll('svg.stones-svg').forEach((svg,si)=>{
+  const u=`g${si}`;
+  svg.innerHTML=`
+  <defs>
+    <linearGradient id="${u}st1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8A6A52"/><stop offset="1" stop-color="#5E4534"/></linearGradient>
+    <linearGradient id="${u}st2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A98B70"/><stop offset="1" stop-color="#77593F"/></linearGradient>
+    <linearGradient id="${u}st3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C9A98A"/><stop offset="1" stop-color="#96755C"/></linearGradient>
+  </defs>
+  <ellipse cx="360" cy="382" rx="240" ry="26" fill="rgba(94,69,52,.18)"/>
+  <ellipse cx="360" cy="330" rx="215" ry="62" fill="url(#${u}st1)"/>
+  <ellipse cx="360" cy="248" rx="165" ry="52" fill="url(#${u}st2)"/>
+  <ellipse cx="360" cy="176" rx="112" ry="42" fill="url(#${u}st3)"/>
+  <ellipse cx="330" cy="158" rx="46" ry="13" fill="rgba(255,246,238,.30)"/>
+  <ellipse cx="316" cy="232" rx="60" ry="15" fill="rgba(255,246,238,.20)"/>`;
+});
+
+// steam wisps (S4)
+const steamLayer=document.querySelector('#s4 .steam-layer');
+steamLayer.style.cssText+='position:absolute;inset:0;';
+steamLayer._wisps=[];
+for(let i=0;i<5;i++){
+  const d=document.createElement('div');
+  const w=120+i*30;
+  d.style.cssText=`position:absolute;width:${w}px;height:${w*2.4}px;border-radius:50%;
+    background:radial-gradient(ellipse at center, rgba(255,246,238,.16) 0%, transparent 65%);
+    filter:blur(22px);will-change:transform,opacity`;
+  d._p={x:250+i*150,ph:i*1.7,spd:60+i*14,sway:40+i*12};
+  steamLayer.appendChild(d); steamLayer._wisps.push(d);
+}
+
+// abstract street map (S6)
+const streets=document.querySelector('#s6 .streets');
+{
+  const rnd=mulberry32(61); let s='<g stroke="#D8C8B6" stroke-width="3" fill="none">';
+  for(let i=0;i<9;i++){ const y=120+i*210+rnd()*60;
+    s+=`<path d="M-40 ${y} C 300 ${y-70+rnd()*140}, 700 ${y-70+rnd()*140}, 1120 ${y}" />`; }
+  for(let i=0;i<6;i++){ const x=60+i*190+rnd()*60;
+    s+=`<path d="M${x} -40 C ${x-70+rnd()*140} 600, ${x-70+rnd()*140} 1300, ${x} 1960" />`; }
+  s+='</g>';
+  s+='<circle cx="540" cy="700" r="150" fill="none" stroke="#C9A98A" stroke-width="2.5" opacity=".6"/>';
+  s+='<circle cx="540" cy="700" r="260" fill="none" stroke="#C9A98A" stroke-width="2" opacity=".35"/>';
+  streets.innerHTML=s;
+}
+
+/* ── per-scene continuous art updates ────────────────────── */
+function updateArt(id, tl, t){
+  if(id==='s1'||id==='s4'||id==='s7'){
+    const layer=document.querySelector('#'+id+' .bokeh-layer');
+    if(layer) layer._dots.forEach(d=>{
+      const p=d._p;
+      const dy=-t*12*p.spd/0.4, dx=Math.sin(t*p.spd+p.ph)*p.amp;
+      d.style.transform=`translate(${dx}px,${((p.y+dy)%2100+2100)%2100-p.y-90}px)`;
+      d.style.opacity=.55+.45*Math.sin(t*.8+p.ph);
+    });
+  }
+  if(id==='s2'||id==='s5'){
+    const layer=document.querySelector('#'+id+' .petal-layer');
+    if(layer) layer._petals.forEach(d=>{
+      const p=d._p;
+      const y=(p.y0+t*p.spd)%1500-100;
+      const x=p.x+Math.sin(t*.6+p.ph)*p.amp;
+      d.style.transform=`translate(${x}px,${y}px) rotate(${t*p.rspd+p.ph*57}deg)`;
+      d.style.opacity= y<40? y/40 : (y>1300? clamp((1400-y)/100,0,1):1);
+    });
+  }
+  if(id==='s2'){
+    const cx=540, cy=560, period=1.5, life=4.2;
+    rippleLayer._rings.forEach((r,k)=>{
+      const age=((tl+2+k*period)%(rippleLayer._rings.length*period));
+      if(age<life){
+        const rad=50+easeOut(age/life)*430;
+        r.style.width=r.style.height=rad*2+'px';
+        r.style.transform=`translate(${cx-rad}px,${cy-rad}px)`;
+        r.style.opacity=.5*(1-age/life);
+      } else r.style.opacity=0;
+    });
+  }
+  if(id==='s3'){
+    const period=2.2, life=2.0;
+    ppLayer._pts.forEach(pt=>{
+      pt.rings.forEach((r,k)=>{
+        const age=((tl+2+pt.ph+k*period/3)%period);
+        if(age<life){
+          const rad=12+easeOut(age/life)*95;
+          r.style.width=r.style.height=rad*2+'px';
+          r.style.transform=`translate(${pt.x-rad}px,${pt.y-rad}px)`;
+          r.style.opacity=.55*(1-age/life);
+        } else r.style.opacity=0;
+      });
+    });
+  }
+  if(id==='s4'){
+    steamLayer._wisps.forEach(d=>{
+      const p=d._p;
+      const cycle=((t*p.spd+p.ph*120)%1300);
+      const y=1050-cycle;
+      const x=p.x+Math.sin(t*.7+p.ph)*p.sway;
+      d.style.transform=`translate(${x}px,${y}px)`;
+      d.style.opacity=cycle<200? cycle/200*.9 : (cycle>900? clamp((1300-cycle)/400,0,1)*.9 : .9);
+    });
+  }
+  if(id==='s5'){
+    const svg=document.querySelector('#s5 .stones-svg');
+    svg.style.transform=`translateY(${Math.sin(t*.9)*4}px)`;
+    const glow=document.querySelector('#s5 .glow-spot');
+    glow.style.opacity=.75+.25*Math.sin(t*1.1);
+  }
+  if(id==='s6'){
+    const pin=document.querySelector('#s6 .pin');
+    const halo=document.querySelector('#s6 .pin-halo');
+    const drop=easeOut(clamp((tl-0.35)/0.7,0,1));
+    pin.style.transform=`translateY(${-420*(1-drop)}px)`;
+    pin.style.opacity=clamp((tl-0.2)/0.3,0,1);
+    const pAge=(tl-1.1+8)%1.8;
+    if(tl>1.05 && pAge<1.6){
+      const s=1+easeOut(pAge/1.6)*1.6;
+      halo.style.transform=`scale(${s})`;
+      halo.style.opacity=.6*(1-pAge/1.6);
+    } else halo.style.opacity=0;
+    streets.style.transform=`scale(${1.06-0.03*smooth(tl/4)})`;
+  }
+  if(id==='s7'){
+    const btn=document.getElementById('waBtn');
+    const pulse=.5+.5*Math.sin(t*2.4);
+    btn.style.boxShadow=`0 10px ${40+pulse*36}px rgba(37,211,102,${.35+pulse*.3})`;
+    btn.style.transform=`scale(${1+pulse*.012})`;
+  }
+  // Ken Burns on photo slots (if photos were provided)
+  const slot=document.querySelector('#'+id+' .photo-slot img');
+  if(slot && !slot.parentElement.classList.contains('nophoto')){
+    const p=smooth(tl/5.5);
+    slot.style.transform=`scale(${1.06+p*.09}) translateY(${-p*22}px)`;
+  }
+}
+
+/* ── main seek ───────────────────────────────────────────── */
+const staggerItems={};
+scenes.forEach(s=>{ staggerItems[s.el.id]=[...s.el.querySelectorAll('.st')]; });
+const wordmark=document.getElementById('wordmark');
+
+window.seek=function(t){
+  t=clamp(t,0,DUR);
+  let wordmarkOn=0;
+  scenes.forEach((s,i)=>{
+    const {el}=s;
+    let op;
+    if(i===0)      op=Math.min(smooth(t/0.7), smooth((s.end-t)/FADE));
+    else if(s.last)op=smooth((t-s.start)/FADE) * smooth((DUR-t)/0.6);
+    else           op=Math.min(smooth((t-s.start)/FADE), smooth((s.end-t)/FADE));
+    op=clamp(op,0,1);
+    if(op<=0.001){ el.style.opacity=0; el.style.display='none'; return; }
+    el.style.display='block';
+    el.style.opacity=op;
+    const tl=t-s.start;
+    // gentle scene breathe: incoming settles from 1.035 → 1, slow drift afterwards
+    const settle=1.035-.035*easeOut(clamp(tl/1.6,0,1));
+    const drift=1+0.008*Math.sin((t+i*3)*.35);
+    el.style.transform=`scale(${settle*drift})`;
+    // staggered text
+    staggerItems[el.id].forEach((item,k)=>{
+      const p=easeOut((tl-(0.28+k*0.20))/0.75);
+      item.style.opacity=p;
+      item.style.transform=`translateY(${44*(1-p)}px)`;
+    });
+    updateArt(el.id, tl, t);
+    if(el.id!=='s1'&&el.id!=='s7'&&el.id!=='s4') wordmarkOn=Math.max(wordmarkOn,op);
+  });
+  wordmark.style.opacity=wordmarkOn*.55;
+};
+
+/* live preview when opened in a normal browser */
+if(location.hash!=='#render'){
+  const t0=performance.now();
+  (function loop(){
+    seek(((performance.now()-t0)/1000)%DUR);
+    requestAnimationFrame(loop);
+  })();
+} else { seek(0); }
+</script>
+</body>
+</html>
