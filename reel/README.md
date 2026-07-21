@@ -1,4 +1,29 @@
-# Fußpflege Minut – Instagram Reel (9:16)
+# Fußpflege Minut – Instagram Reels (9:16)
+
+## V2 – Marketing-Reel (`reel2.html`)
+
+30-Sekunden-Markenvideo ohne Preise: Hook → Willkommen → Fußpflege →
+Head Spa → Massagen & Reflexzonen → ★ 5,0 Google → WhatsApp-CTA.
+Jede Szene ist als Vollbild-Footage angelegt (Stock-Videos oder Fotos),
+mit warmem Grade, Vignette und Filmkorn.
+
+Komplett erzeugen (benötigt Netzzugang zu pexels.com — in einer
+Claude-Code-Session mit Netzwerkzugriff „Alle Domains" oder lokal):
+
+```bash
+cd reel
+./fetch-stock.sh        # lädt freie Hochformat-Clips von Pexels
+node prep-assets.js     # 30fps-Sequenzen, 1080x1920, Slow-Motion + Grade
+node render2.js         # finales MP4: fusspflege-minut-marketing-reel.mp4
+```
+
+Eigene Fotos/Clips statt Stock: Dateien als `assets/src/s1.mp4` … `s7.mp4`
+(oder `s1.jpg` …) ablegen, dann nur `prep-assets.js` + `render2.js` ausführen.
+Szenen ohne Datei nutzen automatisch gemalte Hintergründe.
+`marketing-reel-PREVIEW.mp4` ist eine solche Fallback-Vorschau (Pacing,
+Text und Übergänge final, Hintergründe Platzhalter).
+
+## V1 – Service-Reel (`reel.html`)
 
 Ein 30-Sekunden-Reel (1080×1920, 30 fps, H.264 MP4) im Look der Website:
 gleiche Farbpalette, gleiche Schriften (Cormorant Garamond + Lato), warme,
